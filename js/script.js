@@ -19,3 +19,16 @@ function showData(dataArray) {
 }
 
 // Escribe el código necesario para realizar el fetch al archivo con los datos y mostrar los estudiantes con la función showData
+fetch(DATA_URL)
+  .then((resp) => {
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    return resp.json();
+  })
+  .then((data) => {
+    const estudiantes = Array.isArray(data.students) ? data.students : [];
+    showData(estudiantes);
+  })
+
+  .catch((err) => {
+    console.error("Error cargando json/data.json:", err);
+  });
